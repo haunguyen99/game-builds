@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Lantern Realm</title>
+		<title>Wicklit</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -185,7 +185,7 @@ body.cg-column #canvas {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8965216,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9296620,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // CG-02: the CrazyGames preset exports with canvas resize policy "None" (0). The shell then sizes
 // the canvas itself: the whole window when it is portrait, otherwise a centred column with the
@@ -262,7 +262,16 @@ const LOAD_LOGO = LOAD_VI ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA0gAA
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 	const wickFill = document.getElementById('wick-fill');
-	document.getElementById('status-logo').src = LOAD_LOGO;
+	if (CG_MODE) {
+		// CG-2 B: the CrazyGames build is "Wicklit"; the logo picture still reads the old name
+		const logo = document.getElementById('status-logo');
+		const name = document.createElement('div');
+		name.textContent = 'Wicklit';
+		name.style.cssText = 'font: 800 64px sans-serif; color: #FFB85A; text-align: center; text-shadow: 0 3px 0 #191724;';
+		logo.replaceWith(name);
+	} else {
+		document.getElementById('status-logo').src = LOAD_LOGO;
+	}
 	document.getElementById('status-text').textContent = LOAD_TEXT.loading;
 	document.documentElement.lang = LOAD_VI ? 'vi' : 'en';
 
